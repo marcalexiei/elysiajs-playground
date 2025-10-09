@@ -14,6 +14,11 @@ export const v1 = new Elysia()
         },
         servers: [{ url: v1Prefix, description: "base" }],
       },
+      scalar: {
+        onBeforeRequest({ request }) {
+          console.info("request", request);
+        },
+      },
       mapJsonSchema: {
         zod: z.toJSONSchema,
       },
