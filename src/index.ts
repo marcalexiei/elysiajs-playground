@@ -5,11 +5,9 @@ import { healthz } from "./modules/healthz";
 
 const app = new Elysia()
   .use(healthz)
-  .mount(adminPrefix, admin)
   .mount(v1Prefix, v1)
-  .get("/", (ctx) => {
-    return { ciao: 1 };
-  })
-  .listen(3000);
+  .mount(adminPrefix, admin);
+
+app.listen(3000);
 
 console.log(`🦊 Elysia is running at ${app.server?.url}`);

@@ -7,15 +7,12 @@ export const v1Prefix = "/v1";
 export const v1 = new Elysia()
   .use(
     openapi({
-      path: "/docs",
-      specPath: "/docs/json",
       documentation: {
         info: {
-          title: "v1",
+          title: "V1",
           version: "1.0.0",
-          description: "AAAA",
         },
-        servers: [{ url: v1Prefix, description: "v1 base" }],
+        servers: [{ url: v1Prefix, description: "base" }],
       },
       mapJsonSchema: {
         zod: z.toJSONSchema,
@@ -23,7 +20,7 @@ export const v1 = new Elysia()
     })
   )
   .get(
-    "/:id",
+    "/user/:id",
     (ctx) => {
       const {
         params: { id },

@@ -7,14 +7,12 @@ export const adminPrefix = "/admin";
 export const admin = new Elysia()
   .use(
     openapi({
-      path: "/docs",
-      specPath: "/docs/json",
       documentation: {
         info: {
           title: "Admin",
           version: "1.0.0",
         },
-        servers: [{ url: adminPrefix, description: "v1 base" }],
+        servers: [{ url: adminPrefix, description: "base" }],
       },
       mapJsonSchema: {
         zod: z.toJSONSchema,
